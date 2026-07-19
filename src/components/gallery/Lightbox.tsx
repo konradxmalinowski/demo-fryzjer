@@ -85,7 +85,7 @@ export function Lightbox({ items, current, onClose, onPrev, onNext }: Props) {
               className="max-h-[85vh] max-w-full object-contain rounded-lg shadow-2xl"
             />
             <p className="text-center text-white/70 text-sm mt-3">{item.alt}</p>
-            <p className="text-center text-white/40 text-xs mt-1">{(current ?? 0) + 1} / {items.length} — przesunięcie palcem lub strzałki</p>
+            <p className="text-center text-white/40 text-xs mt-1">{(current ?? 0) + 1} / {items.length} - przesunięcie palcem lub strzałki</p>
           </motion.div>
         </motion.div>
       )}

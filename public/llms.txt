@@ -2,7 +2,7 @@
 
 > A demo website for a hair salon, built by freelance web developer Konrad Malinowski
 > as part of his portfolio. React 19 + TypeScript, static frontend with simulated
-> bookings — it shows prospective clients what their own salon website could look like.
+> bookings - it shows prospective clients what their own salon website could look like.
 
 The site content is in Polish. All data (stylists, services, reviews, blog posts) is
 mock data; the multi-step booking flow is simulated client-side with no backend.
@@ -24,5 +24,5 @@ mock data; the multi-step booking flow is simulated client-side with no backend.
 ## Links
 
 - [Source code](https://github.com/konradxmalinowski/demo-fryzjer): GitHub repository
-- [Developer portfolio](http://konrad.malinowski.ct8.pl): Konrad Malinowski — freelance web developer
+- [Developer portfolio](http://konrad.malinowski.ct8.pl): Konrad Malinowski - freelance web developer
 - [Contact](mailto:malinowski.konrad45@gmail.com): get a similar website for your business

@@ -1,8 +1,8 @@
 # Demo: Salon Fryzjerski
 
-Działające demo strony dla salonu fryzjerskiego — zbudowane w React + TypeScript z Framer Motion.
+Działające demo strony dla salonu fryzjerskiego - zbudowane w React + TypeScript z Framer Motion.
 
-Część portfolio [Konrad Malinowski](http://konrad.malinowski.ct8.pl) — pokazuje, jak może wyglądać strona Twojej firmy.
+Część portfolio [Konrad Malinowski](http://konrad.malinowski.ct8.pl) - pokazuje, jak może wyglądać strona Twojej firmy.
 
 **Live demo:** https://konradxmalinowski.github.io/demo-fryzjer/
 
@@ -15,15 +15,15 @@ Część portfolio [Konrad Malinowski](http://konrad.malinowski.ct8.pl) — poka
 - Karty stylistów z bio, specjalizacjami i ocenami
 - Karuzela opinii klientów
 - Blog o trendach i pielęgnacji włosów
-- Pełna responsywność — mobile-first
+- Pełna responsywność - mobile-first
 
 ## Stack
 
 - **React 18** + TypeScript
-- **Framer Motion** — animacje przejść i mikrointerakcji
-- **Zustand** — zarządzanie stanem rezerwacji
-- **Tailwind CSS** — stylowanie
-- **Vite** — bundler
+- **Framer Motion** - animacje przejść i mikrointerakcji
+- **Zustand** - zarządzanie stanem rezerwacji
+- **Tailwind CSS** - stylowanie
+- **Vite** - bundler
 
 ## Uruchomienie lokalne
 

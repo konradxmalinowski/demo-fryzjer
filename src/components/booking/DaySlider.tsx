@@ -68,7 +68,7 @@ export function DaySlider() {
                     : statusStyles[slot.status]
                 }`}
                 aria-pressed={isSelected}
-                aria-label={`${slot.time} — ${statusLabel[slot.status]}`}
+                aria-label={`${slot.time} - ${statusLabel[slot.status]}`}
               >
                 {slot.time}
               </button>

@@ -8,7 +8,7 @@ export default function Gallery() {
           Galeria
         </h1>
         <p className="text-[var(--color-taupe)] mb-8">
-          Odkryj nasze realizacje — od klasycznych stylizacji po nowoczesne transformacje.
+          Odkryj nasze realizacje - od klasycznych stylizacji po nowoczesne transformacje.
         </p>
         <MasonryGallery />
       </div>
