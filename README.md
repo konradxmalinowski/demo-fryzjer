@@ -16,6 +16,7 @@ Część portfolio [Konrad Malinowski](http://konrad.malinowski.ct8.pl) - pokazu
 - Karuzela opinii klientów
 - Blog o trendach i pielęgnacji włosów
 - Pełna responsywność - mobile-first
+- PWA - aplikację można zainstalować na telefonie, działa też offline
 
 ## Stack
 
