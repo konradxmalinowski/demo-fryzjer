@@ -8,9 +8,9 @@ import { useBookingStore } from '../store/bookingStore'
 const categories: ServiceCategory[] = ['Damskie', 'Męskie', 'Koloryzacja', 'Barber', 'Pielęgnacja']
 
 const badgeColors: Record<string, string> = {
-  'Bestseller': 'bg-[var(--color-gold)]/20 text-[var(--color-espresso)]',
-  'Nowość': 'bg-blue-100 text-blue-800',
-  'Wymaga konsultacji': 'bg-purple-100 text-purple-800',
+  'Bestseller': 'bg-[var(--color-gold)]/20 text-[var(--color-espresso)] dark:text-[var(--color-cream)]',
+  'Nowość': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
+  'Wymaga konsultacji': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
 }
 
 export default function Services() {
@@ -55,7 +55,7 @@ export default function Services() {
           {filtered.map((svc) => (
             <div
               key={svc.id}
-              className="rounded-xl border border-[var(--color-taupe)]/20 bg-[var(--color-warm)] overflow-hidden"
+              className="rounded-xl border border-[var(--color-taupe)]/20 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] overflow-hidden"
             >
               <button
                 onClick={() => setExpanded(expanded === svc.id ? null : svc.id)}

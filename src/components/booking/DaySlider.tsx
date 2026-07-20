@@ -4,9 +4,12 @@ import type { SlotStatus } from '../../data/slots.data'
 import { useBookingStore } from '../../store/bookingStore'
 
 const statusStyles: Record<SlotStatus, string> = {
-  zielony: 'bg-green-100 text-green-800 border-green-300 hover:bg-green-200 cursor-pointer',
-  żółty: 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200 cursor-pointer',
-  szary: 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60',
+  zielony:
+    'bg-green-100 text-green-800 border-green-300 hover:bg-green-200 cursor-pointer dark:bg-green-900/30 dark:text-green-300 dark:border-green-800 dark:hover:bg-green-900/50',
+  żółty:
+    'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200 cursor-pointer dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800 dark:hover:bg-amber-900/50',
+  szary:
+    'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60 dark:bg-gray-800/50 dark:text-gray-500 dark:border-gray-700',
 }
 
 const statusLabel: Record<SlotStatus, string> = {
@@ -37,8 +40,8 @@ export function DaySlider() {
               onClick={() => setDay(daySlot.date)}
               className={`snap-start flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-xl border-2 transition-all duration-200 ${
                 isSelected
-                  ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10 text-[var(--color-espresso)]'
-                  : 'border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] hover:border-[var(--color-gold)]/50'
+                  ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10 text-[var(--color-espresso)] dark:text-[var(--color-cream)]'
+                  : 'border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] hover:border-[var(--color-gold)]/50'
               }`}
               aria-pressed={isSelected}
               aria-label={`${daySlot.dayLabel} ${daySlot.dateLabel}`}

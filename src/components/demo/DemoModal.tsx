@@ -48,14 +48,14 @@ export function DemoModal() {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
-            <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full p-8 flex flex-col gap-4">
+            <div className="bg-[var(--color-cream)] dark:bg-[var(--color-charcoal)] rounded-2xl shadow-2xl max-w-md w-full p-8 flex flex-col gap-4">
               <h2
                 id="demo-modal-title"
-                className="text-xl font-semibold text-gray-900 dark:text-white"
+                className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]"
               >
                 Wersja demonstracyjna
               </h2>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="text-[var(--color-taupe)] leading-relaxed">
                 {DEMO_TEXT}
               </p>
               <button

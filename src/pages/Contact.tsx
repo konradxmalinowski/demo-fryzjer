@@ -56,7 +56,7 @@ export default function Contact() {
                 </label>
                 <input
                   {...register('name')}
-                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                   placeholder="Twoje imię"
                 />
                 {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
@@ -68,7 +68,7 @@ export default function Contact() {
                 <input
                   {...register('email')}
                   type="email"
-                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                   placeholder="twoj@email.pl"
                 />
                 {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
@@ -80,7 +80,7 @@ export default function Contact() {
                 <textarea
                   {...register('message')}
                   rows={5}
-                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
+                  className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
                   placeholder="Twoja wiadomość..."
                 />
                 {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
@@ -135,7 +135,7 @@ export default function Contact() {
                       key={day}
                       className={`flex justify-between text-sm px-3 py-2 rounded-lg ${
                         isToday
-                          ? 'bg-[var(--color-gold)]/15 font-semibold text-[var(--color-espresso)] border border-[var(--color-gold)]/30'
+                          ? 'bg-[var(--color-gold)]/15 font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] border border-[var(--color-gold)]/30'
                           : 'text-[var(--color-taupe)]'
                       }`}
                     >

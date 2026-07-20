@@ -23,9 +23,9 @@ type ClientFormData = z.infer<typeof clientSchema>
 const STEPS = ['Usługa', 'Stylista', 'Termin', 'Dane']
 
 const availabilityStyle: Record<string, string> = {
-  available: 'text-green-600 bg-green-50 border-green-200',
-  limited: 'text-amber-600 bg-amber-50 border-amber-200',
-  unavailable: 'text-gray-400 bg-gray-50 border-gray-200',
+  available: 'text-green-600 bg-green-50 border-green-200 dark:text-green-300 dark:bg-green-900/30 dark:border-green-800',
+  limited: 'text-amber-600 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-900/30 dark:border-amber-800',
+  unavailable: 'text-gray-400 bg-gray-50 border-gray-200 dark:text-gray-500 dark:bg-gray-800/50 dark:border-gray-700',
 }
 const availabilityLabel: Record<string, string> = {
   available: 'Dostępny dzisiaj',
@@ -109,7 +109,7 @@ export function BookingWizard() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Szukaj usługi..."
-                  className="w-full pl-9 pr-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                  className="w-full pl-9 pr-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -135,7 +135,7 @@ export function BookingWizard() {
                     className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                       service?.id === svc.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
-                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)]'
+                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -149,7 +149,7 @@ export function BookingWizard() {
                         </div>
                         <div className="flex gap-1 mt-1 justify-end flex-wrap">
                           {svc.badges.map((badge) => (
-                            <span key={badge} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-espresso)]">
+                            <span key={badge} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
                               {badge}
                             </span>
                           ))}
@@ -171,7 +171,7 @@ export function BookingWizard() {
                   className={`p-4 rounded-xl border-2 text-left transition-all ${
                     stylist === null
                       ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
-                      : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)]'
+                      : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
                   }`}
                 >
                   <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Dowolny stylista</div>
@@ -186,8 +186,8 @@ export function BookingWizard() {
                       stylist?.id === member.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
                         : member.availability === 'unavailable'
-                        ? 'border-[var(--color-taupe)]/10 opacity-50 cursor-not-allowed bg-[var(--color-warm)]'
-                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)]'
+                        ? 'border-[var(--color-taupe)]/10 opacity-50 cursor-not-allowed bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
+                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -211,7 +211,7 @@ export function BookingWizard() {
               <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Wybierz termin</h2>
               <DaySlider />
               {day && time && (
-                <div className="mt-4 p-3 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/30 text-sm text-[var(--color-espresso)]">
+                <div className="mt-4 p-3 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/30 text-sm text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
                   Wybrany termin: <strong>{day}</strong> o <strong>{time}</strong>
                 </div>
               )}
@@ -222,7 +222,7 @@ export function BookingWizard() {
             <div className="space-y-6">
               <div>
                 <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Twoje dane</h2>
-                <div className="mt-3 p-4 rounded-xl bg-[var(--color-warm)] border border-[var(--color-taupe)]/20 text-sm space-y-1">
+                <div className="mt-3 p-4 rounded-xl bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] border border-[var(--color-taupe)]/20 text-sm space-y-1">
                   <div className="text-[var(--color-taupe)]">Podsumowanie rezerwacji</div>
                   {service && <div><strong>Usługa:</strong> {service.name} ({service.price} zł)</div>}
                   <div><strong>Stylista:</strong> {stylist ? stylist.name : 'Dowolny stylista'}</div>
@@ -236,7 +236,7 @@ export function BookingWizard() {
                   </label>
                   <input
                     {...register('imię')}
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="Twoje imię"
                   />
                   {errors.imię && <p className="text-red-500 text-xs mt-1">{errors.imię.message}</p>}
@@ -248,7 +248,7 @@ export function BookingWizard() {
                   <input
                     {...register('telefon')}
                     type="tel"
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="+48 000 000 000"
                   />
                   {errors.telefon && <p className="text-red-500 text-xs mt-1">{errors.telefon.message}</p>}
@@ -260,7 +260,7 @@ export function BookingWizard() {
                   <input
                     {...register('email')}
                     type="email"
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="twoj@email.pl"
                   />
                   {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
@@ -272,7 +272,7 @@ export function BookingWizard() {
                   <textarea
                     {...register('notatka')}
                     rows={3}
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] text-[var(--color-espresso)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
                     placeholder="Dodatkowe informacje..."
                   />
                 </div>
