@@ -61,7 +61,7 @@ export function Navbar() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Główna nawigacja">
-          <Link to="/" className="text-xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] tracking-widest uppercase">
+          <Link to="/" className="text-xl font-serif font-semibold text-[var(--color-text)] tracking-widest uppercase">
             Salon
           </Link>
 
@@ -69,7 +69,7 @@ export function Navbar() {
             <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-2 text-sm text-[var(--color-taupe)]">
               <Link to="/" className="hover:text-[var(--color-gold)] transition-colors">Start</Link>
               <span>/</span>
-              <span className="text-[var(--color-espresso)] dark:text-[var(--color-cream)]">{routeLabel}</span>
+              <span className="text-[var(--color-text)]">{routeLabel}</span>
             </nav>
           )}
 
@@ -82,7 +82,7 @@ export function Navbar() {
                   location.pathname === to
                     ? 'text-[var(--color-gold)]'
                     : (scrolled || !isHome)
-                    ? 'text-[var(--color-espresso)] dark:text-[var(--color-cream)]'
+                    ? 'text-[var(--color-text)]'
                     : 'text-white/90'
                 }`}
               >
@@ -120,7 +120,7 @@ export function Navbar() {
               aria-label="Otwórz menu"
               aria-expanded={mobileOpen}
             >
-              <Menu size={24} className="text-[var(--color-espresso)] dark:text-[var(--color-cream)]" />
+              <Menu size={24} className="text-[var(--color-text)]" />
             </button>
           </div>
         </nav>

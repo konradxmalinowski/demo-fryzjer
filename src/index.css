@@ -10,13 +10,16 @@
   --color-espresso: #3D2B1F;
   --color-gold: #C9A96E;
   --color-charcoal: #2C2C2C;
+  --color-ink: #1B120C;
   --color-bg: var(--color-cream);
   --color-text: var(--color-espresso);
+  --color-surface: var(--color-warm);
 }
 
 .dark {
-  --color-bg: var(--color-charcoal);
+  --color-bg: var(--color-ink);
   --color-text: var(--color-cream);
+  --color-surface: var(--color-espresso);
 }
 
 body {

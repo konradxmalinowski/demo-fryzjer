@@ -8,9 +8,9 @@ import { useBookingStore } from '../store/bookingStore'
 const categories: ServiceCategory[] = ['Damskie', 'Męskie', 'Koloryzacja', 'Barber', 'Pielęgnacja']
 
 const badgeColors: Record<string, string> = {
-  'Bestseller': 'bg-[var(--color-gold)]/20 text-[var(--color-espresso)] dark:text-[var(--color-cream)]',
-  'Nowość': 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
-  'Wymaga konsultacji': 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300',
+  'Bestseller': 'bg-[var(--color-gold)]/20 text-[var(--color-text)]',
+  'Nowość': 'bg-salon-sage-light text-salon-sage-light-text dark:bg-salon-sage-dark dark:text-salon-sage-dark-text',
+  'Wymaga konsultacji': 'bg-salon-wine-light text-salon-wine-light-text dark:bg-salon-wine-dark dark:text-salon-wine-dark-text',
 }
 
 export default function Services() {
@@ -30,7 +30,7 @@ export default function Services() {
   return (
     <div className="pt-24 pb-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-2">
+        <h1 className="text-3xl font-serif font-semibold text-[var(--color-text)] mb-2">
           Nasze Usługi
         </h1>
         <p className="text-[var(--color-taupe)] mb-8">Profesjonalne usługi fryzjerskie dla Ciebie.</p>
@@ -55,7 +55,7 @@ export default function Services() {
           {filtered.map((svc) => (
             <div
               key={svc.id}
-              className="rounded-xl border border-[var(--color-taupe)]/20 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] overflow-hidden"
+              className="rounded-xl border border-[var(--color-taupe)]/20 bg-[var(--color-surface)] overflow-hidden"
             >
               <button
                 onClick={() => setExpanded(expanded === svc.id ? null : svc.id)}
@@ -64,7 +64,7 @@ export default function Services() {
               >
                 <div className="flex items-start gap-3">
                   <div>
-                    <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)]">{svc.name}</div>
+                    <div className="font-medium text-[var(--color-text)]">{svc.name}</div>
                     <div className="flex items-center gap-1 text-sm text-[var(--color-taupe)] mt-0.5">
                       <Clock size={13} />
                       <span>{svc.duration} min</span>
@@ -77,7 +77,7 @@ export default function Services() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                  <span className="font-semibold text-[var(--color-text)]">
                     {svc.price} zł{svc.priceMax ? ` – ${svc.priceMax} zł` : ''}
                   </span>
                   {expanded === svc.id ? (

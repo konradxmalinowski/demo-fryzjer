@@ -33,7 +33,7 @@ export function TrendsMarquee() {
                 loading="lazy"
               />
             </div>
-            <span className="text-sm font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] text-center">
+            <span className="text-sm font-medium text-[var(--color-text)] text-center">
               {trend.label}
             </span>
           </div>

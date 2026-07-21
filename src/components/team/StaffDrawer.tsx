@@ -38,17 +38,17 @@ export function StaffDrawer({ member, onClose }: Props) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[var(--color-cream)] dark:bg-[var(--color-charcoal)] shadow-2xl flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[var(--color-surface)] shadow-2xl flex flex-col overflow-y-auto"
             aria-label={`Profil: ${member.name}`}
           >
             <div className="flex items-center justify-between p-4 border-b border-[var(--color-taupe)]/20">
-              <h2 className="text-lg font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+              <h2 className="text-lg font-semibold text-[var(--color-text)]">
                 {member.name}
               </h2>
               <button
                 onClick={onClose}
                 aria-label="Zamknij panel"
-                className="p-2 rounded-full hover:bg-[var(--color-taupe)]/20 transition-colors text-[var(--color-espresso)] dark:text-[var(--color-cream)]"
+                className="p-2 rounded-full hover:bg-[var(--color-taupe)]/20 transition-colors text-[var(--color-text)]"
               >
                 <X size={20} />
               </button>
@@ -64,7 +64,7 @@ export function StaffDrawer({ member, onClose }: Props) {
                 />
                 <div>
                   <div className="text-[var(--color-taupe)] text-sm">{member.role}</div>
-                  <div className="text-sm mt-1 text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                  <div className="text-sm mt-1 text-[var(--color-text)]">
                     Doświadczenie: <strong>{member.experience}</strong>
                   </div>
                   <div className="flex gap-3 mt-2">
@@ -95,14 +95,14 @@ export function StaffDrawer({ member, onClose }: Props) {
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-2 uppercase tracking-wide">
+                <h3 className="text-sm font-semibold text-[var(--color-text)] mb-2 uppercase tracking-wide">
                   Specjalizacje
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {member.specializations.map((spec) => (
                     <span
                       key={spec}
-                      className="text-xs px-3 py-1 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-espresso)] border border-[var(--color-gold)]/30"
+                      className="text-xs px-3 py-1 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-text)] border border-[var(--color-gold)]/30"
                     >
                       {spec}
                     </span>
@@ -111,7 +111,7 @@ export function StaffDrawer({ member, onClose }: Props) {
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-3 uppercase tracking-wide">
+                <h3 className="text-sm font-semibold text-[var(--color-text)] mb-3 uppercase tracking-wide">
                   Ostatnie realizacje
                 </h3>
                 <div className="grid grid-cols-3 gap-2">

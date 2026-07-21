@@ -40,8 +40,8 @@ export function DaySlider() {
               onClick={() => setDay(daySlot.date)}
               className={`snap-start flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-xl border-2 transition-all duration-200 ${
                 isSelected
-                  ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10 text-[var(--color-espresso)] dark:text-[var(--color-cream)]'
-                  : 'border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] hover:border-[var(--color-gold)]/50'
+                  ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/10 text-[var(--color-text)]'
+                  : 'border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-gold)]/50'
               }`}
               aria-pressed={isSelected}
               aria-label={`${daySlot.dayLabel} ${daySlot.dateLabel}`}

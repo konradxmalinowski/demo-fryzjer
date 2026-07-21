@@ -5,9 +5,9 @@ import { StaffDrawer } from '../components/team/StaffDrawer'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const availabilityStyle: Record<string, string> = {
-  available: 'text-green-700 bg-green-100',
-  limited: 'text-amber-700 bg-amber-100',
-  unavailable: 'text-gray-500 bg-gray-100',
+  available: 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-900/30',
+  limited: 'text-amber-700 bg-amber-100 dark:text-amber-300 dark:bg-amber-900/30',
+  unavailable: 'text-gray-500 bg-gray-100 dark:text-gray-400 dark:bg-gray-800/50',
 }
 const availabilityLabel: Record<string, string> = {
   available: 'Dostępna/y dzisiaj',
@@ -22,7 +22,7 @@ export default function Team() {
   return (
     <div className="pt-24 pb-16 px-4">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-2">
+        <h1 className="text-3xl font-serif font-semibold text-[var(--color-text)] mb-2">
           Nasz Zespół
         </h1>
         <p className="text-[var(--color-taupe)] mb-12">
@@ -34,7 +34,7 @@ export default function Team() {
             <button
               key={member.id}
               onClick={() => setSelected(member)}
-              className="group bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] rounded-2xl overflow-hidden border border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]"
+              className="group bg-[var(--color-surface)] rounded-2xl overflow-hidden border border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]"
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
@@ -45,7 +45,7 @@ export default function Team() {
                 />
               </div>
               <div className="p-4">
-                <h2 className="font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                <h2 className="font-semibold text-[var(--color-text)]">
                   {member.name}
                 </h2>
                 <p className="text-sm text-[var(--color-taupe)] mt-0.5">{member.role}</p>
@@ -54,7 +54,7 @@ export default function Team() {
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {member.specializations.slice(0, 2).map((spec) => (
-                    <span key={spec} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/15 text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                    <span key={spec} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/15 text-[var(--color-text)]">
                       {spec}
                     </span>
                   ))}

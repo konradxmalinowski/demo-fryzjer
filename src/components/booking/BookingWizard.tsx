@@ -74,13 +74,13 @@ export function BookingWizard() {
                   done
                     ? 'bg-[var(--color-espresso)] border-[var(--color-espresso)] text-[var(--color-cream)]'
                     : active
-                    ? 'border-[var(--color-gold)] text-[var(--color-espresso)]'
+                    ? 'border-[var(--color-gold)] text-[var(--color-text)]'
                     : 'border-[var(--color-taupe)]/30 text-[var(--color-taupe)]'
                 }`}
               >
                 {done ? <Check size={14} /> : stepNum}
               </div>
-              <span className={`text-sm hidden sm:inline ${active ? 'text-[var(--color-espresso)] font-medium' : 'text-[var(--color-taupe)]'}`}>
+              <span className={`text-sm hidden sm:inline ${active ? 'text-[var(--color-text)] font-medium' : 'text-[var(--color-taupe)]'}`}>
                 {label}
               </span>
               {i < STEPS.length - 1 && (
@@ -101,7 +101,7 @@ export function BookingWizard() {
         >
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Wybierz usługę</h2>
+              <h2 className="text-xl font-semibold text-[var(--color-text)]">Wybierz usługę</h2>
               <div className="relative">
                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-taupe)]" />
                 <input
@@ -109,7 +109,7 @@ export function BookingWizard() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Szukaj usługi..."
-                  className="w-full pl-9 pr-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
+                  className="w-full pl-9 pr-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -135,21 +135,21 @@ export function BookingWizard() {
                     className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                       service?.id === svc.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
-                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
+                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-surface)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)]">{svc.name}</div>
+                        <div className="font-medium text-[var(--color-text)]">{svc.name}</div>
                         <div className="text-sm text-[var(--color-taupe)] mt-0.5">{svc.duration} min</div>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <div className="font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                        <div className="font-semibold text-[var(--color-text)]">
                           {svc.price} zł{svc.priceMax ? ` – ${svc.priceMax} zł` : ''}
                         </div>
                         <div className="flex gap-1 mt-1 justify-end flex-wrap">
                           {svc.badges.map((badge) => (
-                            <span key={badge} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                            <span key={badge} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-text)]">
                               {badge}
                             </span>
                           ))}
@@ -164,17 +164,17 @@ export function BookingWizard() {
 
           {step === 2 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Wybierz stylistę</h2>
+              <h2 className="text-xl font-semibold text-[var(--color-text)]">Wybierz stylistę</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={() => { setStylist(null); nextStep() }}
                   className={`p-4 rounded-xl border-2 text-left transition-all ${
                     stylist === null
                       ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
-                      : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
+                      : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-surface)]'
                   }`}
                 >
-                  <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Dowolny stylista</div>
+                  <div className="font-medium text-[var(--color-text)]">Dowolny stylista</div>
                   <div className="text-sm text-[var(--color-taupe)] mt-0.5">Przydzielimy najlepszego dostępnego</div>
                 </button>
                 {staffData.map((member) => (
@@ -186,14 +186,14 @@ export function BookingWizard() {
                       stylist?.id === member.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
                         : member.availability === 'unavailable'
-                        ? 'border-[var(--color-taupe)]/10 opacity-50 cursor-not-allowed bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
-                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]'
+                        ? 'border-[var(--color-taupe)]/10 opacity-50 cursor-not-allowed bg-[var(--color-surface)]'
+                        : 'border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 bg-[var(--color-surface)]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <img src={member.image} alt={member.name} className="w-10 h-10 rounded-full object-cover" loading="lazy" />
                       <div>
-                        <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)]">{member.name}</div>
+                        <div className="font-medium text-[var(--color-text)]">{member.name}</div>
                         <div className="text-xs text-[var(--color-taupe)]">{member.role}</div>
                       </div>
                     </div>
@@ -208,10 +208,10 @@ export function BookingWizard() {
 
           {step === 3 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Wybierz termin</h2>
+              <h2 className="text-xl font-semibold text-[var(--color-text)]">Wybierz termin</h2>
               <DaySlider />
               {day && time && (
-                <div className="mt-4 p-3 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/30 text-sm text-[var(--color-espresso)] dark:text-[var(--color-cream)]">
+                <div className="mt-4 p-3 rounded-lg bg-[var(--color-gold)]/10 border border-[var(--color-gold)]/30 text-sm text-[var(--color-text)]">
                   Wybrany termin: <strong>{day}</strong> o <strong>{time}</strong>
                 </div>
               )}
@@ -221,8 +221,8 @@ export function BookingWizard() {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)]">Twoje dane</h2>
-                <div className="mt-3 p-4 rounded-xl bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] border border-[var(--color-taupe)]/20 text-sm space-y-1">
+                <h2 className="text-xl font-semibold text-[var(--color-text)]">Twoje dane</h2>
+                <div className="mt-3 p-4 rounded-xl bg-[var(--color-surface)] border border-[var(--color-taupe)]/20 text-sm space-y-1">
                   <div className="text-[var(--color-taupe)]">Podsumowanie rezerwacji</div>
                   {service && <div><strong>Usługa:</strong> {service.name} ({service.price} zł)</div>}
                   <div><strong>Stylista:</strong> {stylist ? stylist.name : 'Dowolny stylista'}</div>
@@ -231,48 +231,48 @@ export function BookingWizard() {
               </div>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                 <div>
-                  <label className="block text-sm font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-1">
+                  <label className="block text-sm font-medium text-[var(--color-text)] mb-1">
                     Imię *
                   </label>
                   <input
                     {...register('imię')}
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="Twoje imię"
                   />
                   {errors.imię && <p className="text-red-500 text-xs mt-1">{errors.imię.message}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-1">
+                  <label className="block text-sm font-medium text-[var(--color-text)] mb-1">
                     Telefon *
                   </label>
                   <input
                     {...register('telefon')}
                     type="tel"
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="+48 000 000 000"
                   />
                   {errors.telefon && <p className="text-red-500 text-xs mt-1">{errors.telefon.message}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-1">
+                  <label className="block text-sm font-medium text-[var(--color-text)] mb-1">
                     Email *
                   </label>
                   <input
                     {...register('email')}
                     type="email"
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)]"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]"
                     placeholder="twoj@email.pl"
                   />
                   {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] mb-1">
+                  <label className="block text-sm font-medium text-[var(--color-text)] mb-1">
                     Notatka dla stylisty
                   </label>
                   <textarea
                     {...register('notatka')}
                     rows={3}
-                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] text-[var(--color-espresso)] dark:text-[var(--color-cream)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
+                    className="w-full px-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)] resize-none"
                     placeholder="Dodatkowe informacje..."
                   />
                 </div>

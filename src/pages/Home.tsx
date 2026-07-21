@@ -112,7 +112,7 @@ export default function Home() {
 
       <section className="py-20 px-4 bg-[var(--color-bg)]">
         <div ref={offerRef} className="reveal-on-scroll max-w-6xl mx-auto">
-          <h2 className="text-3xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] text-center mb-12">
+          <h2 className="text-3xl font-serif font-semibold text-[var(--color-text)] text-center mb-12">
             Nasza oferta premium
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -139,9 +139,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)]">
+      <section className="py-16 bg-[var(--color-surface)]">
         <div ref={trendsRef} className="reveal-on-scroll max-w-7xl mx-auto">
-          <h2 className="text-3xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] text-center mb-2 px-4">
+          <h2 className="text-3xl font-serif font-semibold text-[var(--color-text)] text-center mb-2 px-4">
             Trendy i inspiracje
           </h2>
           <p className="text-center text-[var(--color-taupe)] mb-8 px-4">Odkryj najnowsze trendy fryzjerskie sezonu</p>
@@ -151,22 +151,22 @@ export default function Home() {
 
       <section className="py-20 px-4 bg-[var(--color-bg)]">
         <div ref={testimonialsRef} className="reveal-on-scroll max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif font-semibold text-[var(--color-espresso)] dark:text-[var(--color-cream)] text-center mb-12">
+          <h2 className="text-3xl font-serif font-semibold text-[var(--color-text)] text-center mb-12">
             Opinie klientów
           </h2>
           <div className="overflow-hidden" ref={emblaRef} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
             <div className="flex">
               {testimonialsData.map((t) => (
                 <div key={t.id} className="flex-none w-full sm:w-1/2 lg:w-1/3 px-3">
-                  <div className="bg-[var(--color-warm)] dark:bg-[var(--color-charcoal)] rounded-2xl p-6 border border-[var(--color-taupe)]/20 h-full">
+                  <div className="bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-taupe)]/20 h-full">
                     <StarRating rating={t.rating} />
-                    <p className="text-[var(--color-espresso)] dark:text-[var(--color-cream)] mt-3 text-sm leading-relaxed">
+                    <p className="text-[var(--color-text)] mt-3 text-sm leading-relaxed">
                       &ldquo;{t.text}&rdquo;
                     </p>
                     <div className="flex items-center gap-3 mt-4">
                       <img src={t.avatar} alt={t.name} className="w-10 h-10 rounded-full" />
                       <div>
-                        <div className="font-medium text-[var(--color-espresso)] dark:text-[var(--color-cream)] text-sm">{t.name}</div>
+                        <div className="font-medium text-[var(--color-text)] text-sm">{t.name}</div>
                         <div className="text-xs text-[var(--color-taupe)]">{t.service}</div>
                       </div>
                     </div>
