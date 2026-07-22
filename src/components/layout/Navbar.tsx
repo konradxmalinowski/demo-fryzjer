@@ -22,10 +22,19 @@ const routeLabels: Record<string, string> = {
 }
 
 export function Navbar() {
+  const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [prevPathname, setPrevPathname] = useState(location.pathname)
   const { darkMode, toggleDarkMode } = useUiStore()
-  const location = useLocation()
+
+  // Close the mobile menu when the route changes. Adjusting state during
+  // render (instead of in an Effect) avoids the extra commit + cascading
+  // render that react-hooks/set-state-in-effect warns about.
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname)
+    setMobileOpen(false)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -43,10 +52,6 @@ export function Navbar() {
       document.body.style.overflow = ''
     }
   }, [mobileOpen])
-
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [location.pathname])
 
   const isHome = location.pathname === '/'
   const routeLabel = routeLabels[location.pathname]
@@ -66,8 +71,8 @@ export function Navbar() {
           </Link>
 
           {!isHome && routeLabel && (
-            <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-2 text-sm text-[var(--color-taupe)]">
-              <Link to="/" className="hover:text-[var(--color-gold)] transition-colors">Start</Link>
+            <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-2 text-sm text-salon-taupe-light-text dark:text-salon-taupe-dark-text">
+              <Link to="/" className="hover:text-salon-gold-light-text dark:hover:text-salon-gold-dark-text transition-colors">Start</Link>
               <span>/</span>
               <span className="text-[var(--color-text)]">{routeLabel}</span>
             </nav>
@@ -78,9 +83,9 @@ export function Navbar() {
               <Link
                 key={to}
                 to={to}
-                className={`text-sm font-medium transition-colors hover:text-[var(--color-gold)] ${
+                className={`text-sm font-medium transition-colors hover:text-salon-gold-light-text dark:hover:text-salon-gold-dark-text ${
                   location.pathname === to
-                    ? 'text-[var(--color-gold)]'
+                    ? 'text-salon-gold-light-text dark:text-salon-gold-dark-text'
                     : (scrolled || !isHome)
                     ? 'text-[var(--color-text)]'
                     : 'text-white/90'

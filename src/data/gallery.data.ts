@@ -1,3 +1,16 @@
+import g1 from '../assets/gallery/g1.webp'
+import g2 from '../assets/gallery/g2.webp'
+import g3 from '../assets/gallery/g3.webp'
+import g4 from '../assets/gallery/g4.webp'
+import g5 from '../assets/gallery/g5.webp'
+import g6 from '../assets/gallery/g6.webp'
+import g7 from '../assets/gallery/g7.webp'
+import g8 from '../assets/gallery/g8.webp'
+import g9 from '../assets/gallery/g9.webp'
+import g10 from '../assets/gallery/g10.webp'
+import g11 from '../assets/gallery/g11.webp'
+import g12 from '../assets/gallery/g12.webp'
+
 export type GalleryCategory = 'Damskie' | 'Męskie' | 'Koloryzacje' | 'Barber'
 
 export interface GalleryItem {
@@ -11,84 +24,84 @@ export interface GalleryItem {
 export const galleryData: GalleryItem[] = [
   {
     id: 'g1',
-    src: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80',
+    src: g1,
     alt: 'Fryzura damska - cięcie bob',
     category: 'Damskie',
     aspectRatio: 'portrait',
   },
   {
     id: 'g2',
-    src: 'https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=80',
+    src: g2,
     alt: 'Koloryzacja - balayage',
     category: 'Koloryzacje',
     aspectRatio: 'landscape',
   },
   {
     id: 'g3',
-    src: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80',
+    src: g3,
     alt: 'Strzyżenie męskie - fade',
     category: 'Barber',
     aspectRatio: 'square',
   },
   {
     id: 'g4',
-    src: 'https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=80',
+    src: g4,
     alt: 'Fryzura damska - długie fale',
     category: 'Damskie',
     aspectRatio: 'portrait',
   },
   {
     id: 'g5',
-    src: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80',
+    src: g5,
     alt: 'Koloryzacja - ombre',
     category: 'Koloryzacje',
     aspectRatio: 'square',
   },
   {
     id: 'g6',
-    src: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80',
+    src: g6,
     alt: 'Strzyżenie męskie klasyczne',
     category: 'Męskie',
     aspectRatio: 'landscape',
   },
   {
     id: 'g7',
-    src: 'https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&q=80',
+    src: g7,
     alt: 'Pasemka i rozjaśnienia',
     category: 'Koloryzacje',
     aspectRatio: 'portrait',
   },
   {
     id: 'g8',
-    src: 'https://images.unsplash.com/photo-1541577141970-eebc83ebe30e?w=600&q=80',
+    src: g8,
     alt: 'Brodogolenie - barber',
     category: 'Barber',
     aspectRatio: 'square',
   },
   {
     id: 'g9',
-    src: 'https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80',
+    src: g9,
     alt: 'Fryzura damska - pixie cut',
     category: 'Damskie',
     aspectRatio: 'landscape',
   },
   {
     id: 'g10',
-    src: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80',
+    src: g10,
     alt: 'Stylizacja i upięcia',
     category: 'Damskie',
     aspectRatio: 'portrait',
   },
   {
     id: 'g11',
-    src: 'https://images.unsplash.com/photo-1597655601841-214a4cfe8b2c?w=600&q=80',
+    src: g11,
     alt: 'Fade z deseniem',
     category: 'Barber',
     aspectRatio: 'square',
   },
   {
     id: 'g12',
-    src: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80',
+    src: g12,
     alt: 'Koloryzacja - pastelowe odcienie',
     category: 'Koloryzacje',
     aspectRatio: 'landscape',

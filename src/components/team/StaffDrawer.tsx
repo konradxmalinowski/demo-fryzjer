@@ -1,8 +1,15 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Link, Music, Calendar } from 'lucide-react'
 import type { StaffMember } from '../../data/staff.data'
 import { useBookingStore } from '../../store/bookingStore'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
+import recentWork1 from '../../assets/staff/anna-kowalska.webp'
+import recentWork2 from '../../assets/staff/marta-nowak.webp'
+import recentWork3 from '../../assets/staff/julia-wisniowska.webp'
+
+const recentWorks = [recentWork1, recentWork2, recentWork3]
 
 interface Props {
   member: StaffMember | null
@@ -12,6 +19,7 @@ interface Props {
 export function StaffDrawer({ member, onClose }: Props) {
   const navigate = useNavigate()
   const { setStylist, goToStep } = useBookingStore()
+  const containerRef = useFocusTrap<HTMLElement>(member !== null)
 
   const handleBook = () => {
     if (!member) return
@@ -20,6 +28,15 @@ export function StaffDrawer({ member, onClose }: Props) {
     navigate('/rezerwacja')
     onClose()
   }
+
+  useEffect(() => {
+    if (!member) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [member, onClose])
 
   return (
     <AnimatePresence>
@@ -34,11 +51,15 @@ export function StaffDrawer({ member, onClose }: Props) {
             aria-hidden="true"
           />
           <motion.aside
+            ref={containerRef}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[var(--color-surface)] shadow-2xl flex flex-col overflow-y-auto"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[var(--color-surface)] shadow-2xl flex flex-col overflow-y-auto outline-none"
             aria-label={`Profil: ${member.name}`}
           >
             <div className="flex items-center justify-between p-4 border-b border-[var(--color-taupe)]/20">
@@ -115,14 +136,14 @@ export function StaffDrawer({ member, onClose }: Props) {
                   Ostatnie realizacje
                 </h3>
                 <div className="grid grid-cols-3 gap-2">
-                  {[1, 2, 3].map((i) => (
+                  {recentWorks.map((src, i) => (
                     <div
-                      key={i}
+                      key={src}
                       className="aspect-square rounded-lg bg-[var(--color-taupe)]/20 overflow-hidden"
                     >
                       <img
-                        src={`https://images.unsplash.com/photo-${i === 1 ? '1580618672591-eb180b1a973f' : i === 2 ? '1562322140-8baeececf3df' : '1605497788044-5a32c7078486'}?w=200&q=70`}
-                        alt={`Realizacja ${i}`}
+                        src={src}
+                        alt={`Realizacja ${i + 1}`}
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />

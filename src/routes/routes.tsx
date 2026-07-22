@@ -1,11 +1,4 @@
-import { lazy } from 'react'
-
-const Home = lazy(() => import('../pages/Home'))
-const Services = lazy(() => import('../pages/Services'))
-const Booking = lazy(() => import('../pages/Booking'))
-const Gallery = lazy(() => import('../pages/Gallery'))
-const Team = lazy(() => import('../pages/Team'))
-const Contact = lazy(() => import('../pages/Contact'))
+import { Home, Services, Booking, Gallery, Team, Contact } from './lazyPages'
 
 export const routes = [
   { path: '/', component: Home, label: 'Start' },

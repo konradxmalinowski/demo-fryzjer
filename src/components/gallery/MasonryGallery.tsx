@@ -78,7 +78,7 @@ export function MasonryGallery() {
             className={`px-4 py-1.5 rounded-full text-sm border transition-all ${
               filter === cat
                 ? 'bg-[var(--color-espresso)] text-[var(--color-cream)] border-[var(--color-espresso)]'
-                : 'border-[var(--color-taupe)]/30 text-[var(--color-taupe)] hover:border-[var(--color-gold)]'
+                : 'border-[var(--color-taupe)]/30 text-salon-taupe-light-text dark:text-salon-taupe-dark-text hover:border-[var(--color-gold)]'
             }`}
           >
             {cat}

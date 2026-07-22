@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { GalleryItem } from '../../data/gallery.data'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 
 interface Props {
   items: GalleryItem[]
@@ -13,6 +14,7 @@ interface Props {
 
 export function Lightbox({ items, current, onClose, onPrev, onNext }: Props) {
   const item = current !== null ? items[current] : null
+  const containerRef = useFocusTrap<HTMLDivElement>(item !== null)
 
   useEffect(() => {
     if (item) {
@@ -38,10 +40,15 @@ export function Lightbox({ items, current, onClose, onPrev, onNext }: Props) {
     <AnimatePresence>
       {item && (
         <motion.div
+          ref={containerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Podgląd zdjęcia"
+          tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 outline-none"
           onClick={onClose}
         >
           <button

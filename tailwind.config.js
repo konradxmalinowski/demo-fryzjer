@@ -8,10 +8,18 @@ export default {
         salon: {
           cream: '#FAF8F5',
           warm: '#F5F0EA',
-          taupe: '#C4B5A0',
+          taupe: {
+            DEFAULT: '#C4B5A0',
+            'light-text': '#6B5D4C',
+            'dark-text': '#C4B5A0',
+          },
           brown: '#8B6F5E',
           espresso: '#3D2B1F',
-          gold: '#C9A96E',
+          gold: {
+            DEFAULT: '#C9A96E',
+            'light-text': '#7A5C28',
+            'dark-text': '#C9A96E',
+          },
           charcoal: '#2C2C2C',
           ink: '#1B120C',
           sage: {

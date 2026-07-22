@@ -1,3 +1,9 @@
+import annaKowalska from '../assets/staff/anna-kowalska.webp'
+import martaNowak from '../assets/staff/marta-nowak.webp'
+import juliaWisniowska from '../assets/staff/julia-wisniowska.webp'
+import piotrZielinski from '../assets/staff/piotr-zielinski.webp'
+import karolinaDabrowska from '../assets/staff/karolina-dabrowska.webp'
+
 export interface StaffMember {
   id: string
   name: string
@@ -24,7 +30,7 @@ export const staffData: StaffMember[] = [
     tiktok: 'https://tiktok.com',
     lastWorks: ['balayage1', 'color1', 'cut1'],
     availability: 'available',
-    image: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80',
+    image: annaKowalska,
   },
   {
     id: 'marta-nowak',
@@ -37,7 +43,7 @@ export const staffData: StaffMember[] = [
     tiktok: 'https://tiktok.com',
     lastWorks: ['updo1', 'geometric1', 'wedding1'],
     availability: 'limited',
-    image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80',
+    image: martaNowak,
   },
   {
     id: 'julia-wisniowska',
@@ -50,7 +56,7 @@ export const staffData: StaffMember[] = [
     tiktok: 'https://tiktok.com',
     lastWorks: ['ombre1', 'blonde1', 'highlights1'],
     availability: 'available',
-    image: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80',
+    image: juliaWisniowska,
   },
   {
     id: 'piotr-zielinski',
@@ -63,7 +69,7 @@ export const staffData: StaffMember[] = [
     tiktok: 'https://tiktok.com',
     lastWorks: ['fade1', 'beard1', 'mens1'],
     availability: 'available',
-    image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80',
+    image: piotrZielinski,
   },
   {
     id: 'karolina-dabrowska',
@@ -76,6 +82,6 @@ export const staffData: StaffMember[] = [
     tiktok: 'https://tiktok.com',
     lastWorks: ['treatment1', 'keratin1', 'care1'],
     availability: 'unavailable',
-    image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&q=80',
+    image: karolinaDabrowska,
   },
 ]
