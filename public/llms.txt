@@ -4,15 +4,19 @@
 > as part of his portfolio. React 19 + TypeScript, static frontend with simulated
 > bookings - it shows prospective clients what their own salon website could look like.
 
-The site content is in Polish. All data (stylists, services, reviews, blog posts) is
-mock data; the multi-step booking flow is simulated client-side with no backend.
+The site content is in Polish. All data (stylists, services, reviews) is mock data
+representing a fictional business ("Studio Fryzjerskie Elegance", Kraków); the
+multi-step booking flow and contact form are simulated client-side with no backend -
+submitting them shows a demo notice, no message or booking is actually sent.
+Every route is prerendered to static HTML at build time, so the content below is
+present in the raw page source, not only after JavaScript runs.
 
 ## Features
 
-- Multi-step booking system: stylist → service → time slot → confirmation
+- Multi-step booking system: service → stylist → time slot → contact details
 - Masonry project gallery with lightbox and category filtering
 - Stylist cards with bios, specializations, and ratings
-- Client testimonial carousel and a hair-care/trends blog
+- Client testimonial carousel with manual and autoplay navigation
 - Fully responsive, mobile-first
 
 ## Tech
@@ -20,6 +24,17 @@ mock data; the multi-step booking flow is simulated client-side with no backend.
 - React 19, TypeScript, Vite, React Router 7
 - Zustand (booking state), React Hook Form + Zod (validation)
 - Framer Motion (animations), Tailwind CSS
+- Playwright-based build-time prerendering (scripts/prerender.mjs) for crawler-readable HTML
+- Schema.org JSON-LD (HairSalon, OfferCatalog, Person, Review) on every page
+
+## Pages
+
+- [Start](https://konradxmalinowski.github.io/demo-fryzjer/): hero, service highlights, trends, testimonials
+- [Usługi](https://konradxmalinowski.github.io/demo-fryzjer/uslugi): full service list with prices and durations
+- [Rezerwacja](https://konradxmalinowski.github.io/demo-fryzjer/rezerwacja): simulated multi-step booking flow
+- [Galeria](https://konradxmalinowski.github.io/demo-fryzjer/galeria): filterable project gallery
+- [Zespół](https://konradxmalinowski.github.io/demo-fryzjer/zespol): stylist/barber profiles
+- [Kontakt](https://konradxmalinowski.github.io/demo-fryzjer/kontakt): address, hours, contact form
 
 ## Links
 

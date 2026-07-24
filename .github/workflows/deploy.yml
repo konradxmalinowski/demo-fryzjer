@@ -36,6 +36,11 @@ jobs:
       - name: Test
         run: npm run test
 
+      # `npm run build` also runs scripts/prerender.mjs, which prerenders
+      # every route with headless Chrome so crawlers get real HTML. It uses
+      # the Google Chrome preinstalled on ubuntu-latest runners (channel:
+      # "chrome"), falling back to Playwright's bundled Chromium if that's
+      # ever unavailable - see scripts/prerender.mjs for details.
       - name: Build
         run: npm run build
 

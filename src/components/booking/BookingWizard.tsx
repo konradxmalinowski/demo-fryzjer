@@ -62,13 +62,13 @@ export function BookingWizard() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="flex items-center gap-2 mb-8">
+      <ol className="flex items-center gap-2 mb-8" aria-label="Postęp rezerwacji">
         {STEPS.map((label, i) => {
           const stepNum = i + 1
           const done = step > stepNum
           const active = step === stepNum
           return (
-            <div key={label} className="flex items-center gap-2">
+            <li key={label} className="flex items-center gap-2" aria-current={active ? 'step' : undefined}>
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border-2 transition-all ${
                   done
@@ -77,19 +77,24 @@ export function BookingWizard() {
                     ? 'border-[var(--color-gold)] text-[var(--color-text)]'
                     : 'border-[var(--color-taupe)]/30 text-salon-taupe-light-text dark:text-salon-taupe-dark-text'
                 }`}
+                aria-hidden="true"
               >
                 {done ? <Check size={14} /> : stepNum}
               </div>
               <span className={`text-sm hidden sm:inline ${active ? 'text-[var(--color-text)] font-medium' : 'text-salon-taupe-light-text dark:text-salon-taupe-dark-text'}`}>
                 {label}
+                <span className="sr-only">{done ? ' (ukończony)' : active ? ' (aktualny krok)' : ''}</span>
               </span>
               {i < STEPS.length - 1 && (
-                <div className={`h-px w-8 sm:w-16 ${step > stepNum ? 'bg-[var(--color-espresso)]' : 'bg-[var(--color-taupe)]/30'}`} />
+                <div className={`h-px w-8 sm:w-16 ${step > stepNum ? 'bg-[var(--color-espresso)]' : 'bg-[var(--color-taupe)]/30'}`} aria-hidden="true" />
               )}
-            </div>
+            </li>
           )
         })}
-      </div>
+      </ol>
+      <p aria-live="polite" className="sr-only">
+        Krok {step} z {STEPS.length}: {STEPS[step - 1]}
+      </p>
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -103,8 +108,12 @@ export function BookingWizard() {
             <div className="space-y-4">
               <h2 className="text-xl font-semibold text-[var(--color-text)]">Wybierz usługę</h2>
               <div className="relative">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-salon-taupe-light-text dark:text-salon-taupe-dark-text" />
+                <label htmlFor="service-search" className="sr-only">
+                  Szukaj usługi
+                </label>
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-salon-taupe-light-text dark:text-salon-taupe-dark-text" aria-hidden="true" />
                 <input
+                  id="service-search"
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -112,11 +121,12 @@ export function BookingWizard() {
                   className="w-full pl-9 pr-4 py-2 rounded-lg border border-[var(--color-taupe)]/30 bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-gold)]"
                 />
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filtruj wg kategorii">
                 {(['Wszystkie', ...categories] as const).map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
+                    aria-pressed={activeCategory === cat}
                     className={`px-3 py-1 rounded-full text-sm border transition-colors ${
                       activeCategory === cat
                         ? 'bg-[var(--color-espresso)] text-[var(--color-cream)] border-[var(--color-espresso)]'
@@ -132,6 +142,7 @@ export function BookingWizard() {
                   <button
                     key={svc.id}
                     onClick={() => { setService(svc); nextStep() }}
+                    aria-pressed={service?.id === svc.id}
                     className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
                       service?.id === svc.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
@@ -168,6 +179,7 @@ export function BookingWizard() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   onClick={() => { setStylist(null); nextStep() }}
+                  aria-pressed={stylist === null}
                   className={`p-4 rounded-xl border-2 text-left transition-all ${
                     stylist === null
                       ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'
@@ -182,6 +194,8 @@ export function BookingWizard() {
                     key={member.id}
                     onClick={() => { if (member.availability !== 'unavailable') { setStylist(member); nextStep() } }}
                     disabled={member.availability === 'unavailable'}
+                    aria-pressed={stylist?.id === member.id}
+                    aria-label={`${member.name}, ${member.role} - ${availabilityLabel[member.availability]}`}
                     className={`p-4 rounded-xl border-2 text-left transition-all ${
                       stylist?.id === member.id
                         ? 'border-[var(--color-gold)] bg-[var(--color-gold)]/5'

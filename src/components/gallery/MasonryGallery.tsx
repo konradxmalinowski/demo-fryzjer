@@ -70,11 +70,12 @@ export function MasonryGallery() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filtruj galerię wg kategorii">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
+            aria-pressed={filter === cat}
             className={`px-4 py-1.5 rounded-full text-sm border transition-all ${
               filter === cat
                 ? 'bg-[var(--color-espresso)] text-[var(--color-cream)] border-[var(--color-espresso)]'
@@ -89,15 +90,17 @@ export function MasonryGallery() {
       <AnimatePresence mode="popLayout">
         <div className="columns-2 md:columns-3 gap-3 space-y-3">
           {filtered.map((item, index) => (
-            <motion.div
+            <motion.button
               key={item.id}
+              type="button"
               layout
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.3 }}
-              className="break-inside-avoid cursor-pointer rounded-xl overflow-hidden group"
+              className="block w-full break-inside-avoid cursor-pointer rounded-xl overflow-hidden group text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]"
               onClick={() => setLightboxIndex(index)}
+              aria-label={`Otwórz zdjęcie: ${item.alt}`}
             >
               <div className={`${aspectClasses[item.aspectRatio]} relative`}>
                 <LazyImage src={item.src} alt={item.alt} className="w-full h-full" />
@@ -107,7 +110,7 @@ export function MasonryGallery() {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </AnimatePresence>
