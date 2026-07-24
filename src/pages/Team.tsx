@@ -3,6 +3,26 @@ import { staffData } from '../data/staff.data'
 import type { StaffMember } from '../data/staff.data'
 import { StaffDrawer } from '../components/team/StaffDrawer'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { PageMeta } from '../components/seo/PageMeta'
+import { BUSINESS_ID } from '../data/business.data'
+
+const teamJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Zespół - Studio Fryzjerskie Elegance',
+  itemListElement: staffData.map((member, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Person',
+      name: member.name,
+      jobTitle: member.role,
+      description: member.bio,
+      worksFor: { '@id': BUSINESS_ID },
+      knowsAbout: member.specializations,
+    },
+  })),
+}
 
 const availabilityStyle: Record<string, string> = {
   available: 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-900/30',
@@ -21,6 +41,12 @@ export default function Team() {
 
   return (
     <div className="pt-24 pb-16 px-4">
+      <PageMeta
+        title="Zespół"
+        description="Poznaj stylistów i barberów Studio Fryzjerskie Elegance - doświadczenie, specjalizacje i dostępność każdego z nich."
+        path="/zespol"
+        jsonLd={teamJsonLd}
+      />
       <div className="max-w-5xl mx-auto">
         <h1 className="text-3xl font-serif font-semibold text-[var(--color-text)] mb-2">
           Nasz Zespół
@@ -34,6 +60,8 @@ export default function Team() {
             <button
               key={member.id}
               onClick={() => setSelected(member)}
+              aria-haspopup="dialog"
+              aria-label={`Zobacz profil: ${member.name}, ${member.role}`}
               className="group bg-[var(--color-surface)] rounded-2xl overflow-hidden border border-[var(--color-taupe)]/20 hover:border-[var(--color-gold)]/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]"
             >
               <div className="aspect-[4/3] overflow-hidden">

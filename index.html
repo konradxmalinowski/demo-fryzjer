@@ -42,31 +42,21 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Elegance" />
 
-    <!-- Primary Meta Tags -->
-    <title>Studio Fryzjerskie Elegance - Salon Fryzjerski Kraków</title>
-    <meta name="title" content="Studio Fryzjerskie Elegance - Salon Fryzjerski Kraków" />
-    <meta name="description" content="Profesjonalny salon fryzjerski w Krakowie. Strzyżenie, koloryzacja, stylizacja. Umów wizytę online - szybko i wygodnie." />
+    <!--
+      Per-route <title>, description, canonical and Open Graph/Twitter tags
+      are rendered by each page component via <PageMeta> (see
+      src/components/seo/PageMeta.tsx) and hoisted into <head> by React 19.
+      Deliberately NOT duplicated here as static fallback tags: React does
+      not adopt/replace pre-existing static <title>/<meta> nodes it didn't
+      render itself (verified against this app's build output) - it inserts
+      its own alongside them, producing two <title> and two
+      <meta name="description"> tags, which is worse for crawlers than
+      having none until JS/prerendering supplies the real one. The build's
+      prerender step (scripts/prerender.mjs) runs on every build and hard-
+      fails if a route's rendered <title> is missing, so this is never
+      shipped without real per-page metadata.
+    -->
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://konradxmalinowski.github.io/demo-fryzjer/" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://konradxmalinowski.github.io/demo-fryzjer/" />
-    <meta property="og:title" content="Studio Fryzjerskie Elegance - Salon Fryzjerski Kraków" />
-    <meta property="og:description" content="Profesjonalny salon fryzjerski w Krakowie. Strzyżenie, koloryzacja, stylizacja. Umów wizytę online." />
-    <meta property="og:image" content="https://konradxmalinowski.github.io/demo-fryzjer/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="pl_PL" />
-    <meta property="og:site_name" content="Studio Fryzjerskie Elegance" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://konradxmalinowski.github.io/demo-fryzjer/" />
-    <meta name="twitter:title" content="Studio Fryzjerskie Elegance - Salon Fryzjerski Kraków" />
-    <meta name="twitter:description" content="Profesjonalny salon fryzjerski w Krakowie. Strzyżenie, koloryzacja, stylizacja. Umów wizytę online." />
-    <meta name="twitter:image" content="https://konradxmalinowski.github.io/demo-fryzjer/og-image.png" />
   </head>
   <body>
     <div id="root"></div>

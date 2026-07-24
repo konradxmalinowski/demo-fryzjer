@@ -4,8 +4,29 @@ import { Clock, ChevronDown, ChevronUp } from 'lucide-react'
 import { servicesData } from '../data/services.data'
 import type { ServiceCategory } from '../data/services.data'
 import { useBookingStore } from '../store/bookingStore'
+import { PageMeta } from '../components/seo/PageMeta'
+import { BUSINESS_ID } from '../data/business.data'
 
 const categories: ServiceCategory[] = ['Damskie', 'Męskie', 'Koloryzacja', 'Barber', 'Pielęgnacja']
+
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Usługi - Studio Fryzjerskie Elegance',
+  itemListElement: servicesData.map((svc) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: svc.name,
+      description: svc.description,
+      category: svc.category,
+      provider: { '@id': BUSINESS_ID },
+    },
+    price: svc.price,
+    priceCurrency: 'PLN',
+    ...(svc.priceMax ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: svc.price, maxPrice: svc.priceMax, priceCurrency: 'PLN' } } : {}),
+  })),
+}
 
 const badgeColors: Record<string, string> = {
   'Bestseller': 'bg-[var(--color-gold)]/20 text-[var(--color-text)]',
@@ -29,17 +50,24 @@ export default function Services() {
 
   return (
     <div className="pt-24 pb-16 px-4">
+      <PageMeta
+        title="Usługi"
+        description="Cennik i opis usług salonu: strzyżenie damskie i męskie, koloryzacja, balayage, barbering oraz pielęgnacja włosów."
+        path="/uslugi"
+        jsonLd={servicesJsonLd}
+      />
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-serif font-semibold text-[var(--color-text)] mb-2">
           Nasze Usługi
         </h1>
         <p className="text-[var(--color-taupe)] mb-8">Profesjonalne usługi fryzjerskie dla Ciebie.</p>
 
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtruj usługi wg kategorii">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`px-4 py-2 rounded-full text-sm font-medium border transition-all ${
                 activeCategory === cat
                   ? 'bg-[var(--color-espresso)] text-[var(--color-cream)] border-[var(--color-espresso)]'

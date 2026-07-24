@@ -1,11 +1,34 @@
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Calendar, Scissors } from 'lucide-react'
+import { Calendar, ChevronLeft, ChevronRight, Scissors } from 'lucide-react'
 import { useRef, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { testimonialsData } from '../data/testimonials.data'
 import { TrendsMarquee } from '../components/home/TrendsMarquee'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { PageMeta } from '../components/seo/PageMeta'
+import { baseHairSalonJsonLd } from '../data/business.data'
+
+const avgRating =
+  Math.round((testimonialsData.reduce((sum, t) => sum + t.rating, 0) / testimonialsData.length) * 10) / 10
+
+const homeJsonLd = {
+  ...baseHairSalonJsonLd,
+  description:
+    'Profesjonalny salon fryzjerski w Krakowie. Strzyżenie, koloryzacja, stylizacja. Umów wizytę online - szybko i wygodnie.',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: avgRating,
+    reviewCount: testimonialsData.length,
+  },
+  review: testimonialsData.map((t) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: t.name },
+    reviewRating: { '@type': 'Rating', ratingValue: t.rating, bestRating: 5 },
+    reviewBody: t.text,
+    itemReviewed: { '@id': baseHairSalonJsonLd['@id'] },
+  })),
+}
 
 const offerTiles = [
   {
@@ -62,6 +85,12 @@ export default function Home() {
 
   return (
     <div className="overflow-hidden">
+      <PageMeta
+        title="Salon Fryzjerski Kraków"
+        description="Profesjonalny salon fryzjerski w Krakowie. Strzyżenie, koloryzacja, stylizacja. Umów wizytę online - szybko i wygodnie."
+        path="/"
+        jsonLd={homeJsonLd}
+      />
       <section className="relative min-h-screen flex items-center justify-center bg-[var(--color-espresso)] text-[var(--color-cream)]">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -154,7 +183,15 @@ export default function Home() {
           <h2 className="text-3xl font-serif font-semibold text-[var(--color-text)] text-center mb-12">
             Opinie klientów
           </h2>
-          <div className="overflow-hidden" ref={emblaRef} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+          <div
+            className="overflow-hidden"
+            ref={emblaRef}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Opinie klientów"
+          >
             <div className="flex">
               {testimonialsData.map((t) => (
                 <div key={t.id} className="flex-none w-full sm:w-1/2 lg:w-1/3 px-3">
@@ -174,6 +211,24 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="flex justify-center gap-3 mt-6">
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollPrev()}
+              aria-label="Poprzednia opinia"
+              className="p-2 rounded-full border border-[var(--color-taupe)]/30 text-[var(--color-text)] hover:border-[var(--color-gold)] transition-colors"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollNext()}
+              aria-label="Następna opinia"
+              className="p-2 rounded-full border border-[var(--color-taupe)]/30 text-[var(--color-text)] hover:border-[var(--color-gold)] transition-colors"
+            >
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
       </section>
