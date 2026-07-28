@@ -5,7 +5,7 @@ import { useBookingStore } from '../../store/bookingStore'
 
 const statusStyles: Record<SlotStatus, string> = {
   zielony:
-    'bg-green-100 text-green-800 border-green-300 hover:bg-green-200 cursor-pointer dark:bg-green-900/30 dark:text-green-300 dark:border-green-800 dark:hover:bg-green-900/50',
+    'bg-salon-sage-light text-salon-sage-light-text border-salon-sage-light-text/30 hover:bg-salon-sage-light/70 cursor-pointer dark:bg-salon-sage-dark dark:text-salon-sage-dark-text dark:border-salon-sage-dark-text/30 dark:hover:bg-salon-sage-dark/70',
   żółty:
     'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200 cursor-pointer dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800 dark:hover:bg-amber-900/50',
   szary:
@@ -79,7 +79,7 @@ export function DaySlider() {
           })}
         </div>
         <div className="mt-3 flex gap-4 text-xs text-[var(--color-taupe)]">
-          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-green-400 inline-block" />Dostępny</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-salon-sage-light-text inline-block" />Dostępny</span>
           <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />Ostatnie miejsca</span>
           <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-gray-300 inline-block" />Brak miejsc</span>
         </div>
