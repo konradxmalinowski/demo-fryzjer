@@ -23,7 +23,7 @@ type ClientFormData = z.infer<typeof clientSchema>
 const STEPS = ['Usługa', 'Stylista', 'Termin', 'Dane']
 
 const availabilityStyle: Record<string, string> = {
-  available: 'text-green-600 bg-green-50 border-green-200 dark:text-green-300 dark:bg-green-900/30 dark:border-green-800',
+  available: 'text-salon-sage-light-text bg-salon-sage-light border-salon-sage-light-text/30 dark:text-salon-sage-dark-text dark:bg-salon-sage-dark dark:border-salon-sage-dark-text/30',
   limited: 'text-amber-600 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-900/30 dark:border-amber-800',
   unavailable: 'text-gray-400 bg-gray-50 border-gray-200 dark:text-gray-500 dark:bg-gray-800/50 dark:border-gray-700',
 }

@@ -25,7 +25,7 @@ const teamJsonLd = {
 }
 
 const availabilityStyle: Record<string, string> = {
-  available: 'text-green-700 bg-green-100 dark:text-green-300 dark:bg-green-900/30',
+  available: 'text-salon-sage-light-text bg-salon-sage-light dark:text-salon-sage-dark-text dark:bg-salon-sage-dark/30',
   limited: 'text-amber-700 bg-amber-100 dark:text-amber-300 dark:bg-amber-900/30',
   unavailable: 'text-gray-500 bg-gray-100 dark:text-gray-400 dark:bg-gray-800/50',
 }

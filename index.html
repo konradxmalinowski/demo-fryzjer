@@ -2,21 +2,6 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      (function () {
-        try {
-          var raw = localStorage.getItem('fryzjer-ui')
-          if (raw) {
-            var parsed = JSON.parse(raw)
-            if (parsed && parsed.state && parsed.state.darkMode) {
-              document.documentElement.classList.add('dark')
-            }
-          }
-        } catch (e) {
-          // localStorage niedostępny (np. tryb prywatny) - domyślny jasny motyw
-        }
-      })()
-    </script>
     <!-- Dekoduje sciezke SPA zakodowana przez public/404.html (wzorzec rafgraph/spa-github-pages) -->
     <script>
       (function (l) {
